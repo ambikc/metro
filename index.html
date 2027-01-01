@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="./share/fork-1010.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./share/fork-1010-180.png">
+<title>Metro in Motion</title>
+<meta name="description" content="Follow a train and watch stations fill and empty throughout the day on an interactive map of 11 rail networks.">
+<meta property="og:title" content="Metro in Motion">
+<meta property="og:description" content="Follow a train and watch stations fill and empty throughout the day on an interactive map of 11 rail networks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metro.ambarish.io/">
+<meta property="og:site_name" content="Metro in Motion">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://metro.ambarish.io/share/fork-card-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metro in Motion. Green and yellow trains meet at a 10:10 station clock, with passengers waiting beside both lines.">
+<meta property="og:image" content="https://metro.ambarish.io/share/fork-square-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Metro in Motion. Green and yellow trains meet at a 10:10 station clock, with passengers waiting beside both lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ambarish">
+<meta name="twitter:creator" content="@ambarish">
+<meta name="twitter:title" content="Metro in Motion">
+<meta name="twitter:description" content="Follow a train and watch stations fill and empty throughout the day on an interactive map of 11 rail networks.">
+<meta name="twitter:image" content="https://metro.ambarish.io/share/fork-x-v2.png">
+<meta name="twitter:image:alt" content="Metro in Motion. Green and yellow trains meet at a 10:10 station clock, with passengers waiting beside both lines.">
+<link rel="stylesheet" href="/src/style.css">
+</head><body data-cities="">
+<main><canvas tabindex="0" id="geography" aria-label="Animated Bengaluru metro ridership"></canvas><div id="annotations" aria-hidden="true"></div><div id="grain"></div></main>
+<header><small>METRO IN MOTION</small><div class="city-line"><h1>Bengaluru</h1><button id="cityPicker" aria-haspopup="listbox" aria-controls="cityList" aria-expanded="false"></button><div id="cityList" popover role="listbox" aria-label="Metro cities" tabindex="-1"></div></div>
+<div class="date-line"><button id="period" hidden aria-controls="quick" aria-expanded="false"></button><input id="date" type="date" aria-label="Replay date" value="2025-08-12" disabled> <span id="clock"> <time></time> <span id="zone">IST</span></span><button id="estimate" hidden>Today’s estimate</button></div><div id="summary" aria-live="polite"></div><div id="views" hidden role="group" aria-label="Network view"><button id="mapView">Map</button><button id="schemaView">Schematic</button></div></header>
+<div id="experiences" role="group" aria-label="Experiences" hidden>
+<button id="watch">Watch</button><button id="explore">Explore</button><button id="experiment">Experiment</button><button id="share" aria-label="Share · Cinematic" title="Cinematic"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10h14V10M12 14V3M7 8l5-5 5 5"/></svg>Share</button>
+</div>
+<aside hidden><button id="stations">Stations</button><button id="labels" aria-pressed="true">Labels</button><button id="info">Data &amp; method</button><button id="theme" aria-haspopup="dialog" aria-controls="themes"><i aria-hidden="true"></i>Theme</button></aside>
+<div class="replay-stack">
+<article hidden aria-live="polite"><button aria-label="Return to overview">×</button><strong></strong><div class="station-level" id="stationLevel" hidden></div><div id="flows"></div><div id="exits"></div><div id="modeled"></div><div id="stationActions" hidden><div id="popular"></div><a href="#stories" id="startHere">Journey from here</a> <a href="#xray" id="inside" hidden>X-Ray</a> <a href="#destinations" id="discover">Flows</a> <a href="#lens" id="magnify">Lens</a></div></article>
+<footer hidden>
+<div id="navigate" hidden><button id="minus" aria-label="Zoom out">−</button><span id="scroll"></span><button id="plus" aria-label="Zoom in">+</button></div>
+<div id="legend" title="Wider bands show more estimated riders this hour"><i></i> <b></b> riders <i></i> 1 rider <em></em><span> Transferring</span></div>
+<button id="exchange" aria-haspopup="dialog" disabled><strong>At stops</strong><span class="boarding">Boarding</span><span class="leaving">Exiting</span></button>
+<nav><button id="play" aria-label="Pause">II</button>
+<input aria-label="Time of day" type="range" min="480" max="1260" step=".01" value="540">
+<button id="camera">Overview</button><button id="hide" aria-label="Hide controls" title="Hide controls (H)"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></nav>
+<p>Historical aggregates · Modeled movement &amp; train timing</p>
+<small id="credit">BMRCL via Vonter · © OpenStreetMap contributors · ODbL</small>
+</footer>
+</div>
+<dialog id="arrivals"><form method="dialog"><button>Close ×</button></form><h2>At the platform</h2><p>Estimated riders per train at the latest visible stops. Counts include passengers changing trains.</p><div></div></dialog>
+<dialog id="method"><form method="dialog"><button>Close ×</button></form><small>ABOUT THE REPLAY</small>
+<h2><span id="weekday">Tuesday</span> in <span id="city">Bengaluru</span></h2>
+<p id="estimateNote" hidden></p><p id="counts"></p>
+<p>Each large marker represents <span id="weight">25</span> riders on a modeled trip. One small marker represents one rider. Blue circles show riders boarding and green circles show riders exiting. Amber dots show riders changing trains. Tap the stop count to see simultaneous stops. A rider can take multiple trips per day. Select a station for daily estimates.</p>
+<p><span id="basis">We interpret each historical station-pair hour as an exit hour.</span> Routes, departure times, waits and carriage occupancy are estimates. No individual trips are tracked. The replay covers 08:00–21:00 local time.</p>
+<p id="sources"></p><p id="attribution"></p>
+<p id="licenses">Original code © 2026 Ambarish KC · <a href="./LICENSE.txt">MIT License</a>. Data, geography and dependencies have separate terms.</p>
+<p id="demand"><i></i> Wider bands show more estimated riders this hour. Band width reflects estimated riders crossing each segment in both directions during the displayed hour, relative to the busiest segment-hour in this replay. Each rider can cross several segments.</p>
+<p>In Schematic, rows follow service order. Distance and time are not to scale. Shared stations connect across rows. Drag or use the arrow keys to pan, and use + or − to zoom.</p>
+<p>Space pauses · O switches view · H hides controls<br>Tap the map to bring controls back.</p></dialog>
+<dialog id="directory"><form method="dialog"><button>Close ×</button></form>
+<h2>Stations</h2><input type="search" aria-label="Find station" placeholder="Name or station code" autofocus>
+<p id="found"></p><div id="list"></div></dialog>
+<dialog id="tools" aria-labelledby="toolName"><form method="dialog"><button>Close ×</button></form><button id="foldPanel" aria-label="Collapse controls" aria-expanded="true" aria-controls="toolBody">›</button><small id="context"></small><h2 id="toolName">Explore</h2><div id="toolBody"></div></dialog>
+<dialog id="themes" aria-labelledby="themeTitle">
+<form method="dialog"><button>Close ×</button></form>
+<small>APPEARANCE</small><h2 id="themeTitle">Theme</h2>
+<div role="group" aria-label="Map theme">
+<button data-skin="calm"><i></i>Calm</button>
+<button data-skin="simple"><i></i>Simple</button>
+<button data-skin="retro"><i></i>Retro</button>
+<button data-skin="futuristic"><i></i>Futuristic</button>
+</div>
+</dialog>
+<section role="status"><p>Preparing the network…</p><div id="dates"></div></section>
+<script type="module" src="/src/main.ts"></script><script type="module" src="./film/entry.js"></script></body></html>

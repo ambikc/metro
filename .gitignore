@@ -1,0 +1,15 @@
+private/
+public/
+dist/
+node_modules/
+*.zip
+*.csv
+*.xlsx
+*.parquet
+*.mp4
+.env*
+__pycache__/
+dist-taipei/
+/exports/
+/.wrangler/
+.DS_Store

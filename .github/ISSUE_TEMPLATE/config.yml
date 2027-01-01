@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security concern privately
+    url: https://github.com/ambikc/metro/security/advisories/new
+    about: Share security concerns with the maintainer through GitHub's private form.
+  - name: Report a community concern
+    url: https://github.com/ambikc/metro/blob/main/CODE_OF_CONDUCT.md
+    about: Find the reporting options in the code of conduct.

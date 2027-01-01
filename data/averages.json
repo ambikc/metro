@@ -1,0 +1,38 @@
+{
+  "bay": {
+    "stations": "2026-09-23",
+    "first": "2026-09-01",
+    "last": "2026-11-30",
+    "digest": "76c272a6a03e8a1cc2c3d6e06b4c97f825010157d7b150af1b4ccd0afd6c41d3"
+  },
+  "komuter": {
+    "stations": "2026-12-30",
+    "first": "2026-09-01",
+    "last": "2026-11-30",
+    "digest": "1a757c7f2dcd3fd16cc38176ea0c3fe9258fe30a24d61e97e2364f3fbed0dc9d"
+  },
+  "utara": {
+    "stations": "2026-12-30",
+    "first": "2026-09-01",
+    "last": "2026-11-30",
+    "digest": "7c7bce0e7edde12c9b80a69146d546e5b437509b773096dfae7d9c0f99d37c6e"
+  },
+  "taipei": {
+    "stations": "2026-08-04",
+    "first": "2026-09-01",
+    "last": "2026-11-30",
+    "digest": "32a7410cb96ce07e09727fd18c63ab440958f4e189b09829103f437273a98e90"
+  },
+  "madrid": {
+    "stations": "2026-12-31",
+    "first": "2026-08-01",
+    "last": "2026-10-31",
+    "digest": "6be61ba12c9fce2072f1298b25fc945b2f12312359b2b4be6eba5c5d6dfed1e3"
+  },
+  "switzerland": {
+    "stations": "2026-12-19",
+    "first": "2026-07-01",
+    "last": "2026-09-30",
+    "digest": "e3c86d4ab4bc1734139d53a34b7041e70b5ab29dacd18a2fdb30104dfde1f165"
+  }
+}

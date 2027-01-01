@@ -1,0 +1,10 @@
+.personPlayer{padding:15px 14px 13px;border-left:4px solid var(--service);background:var(--hover);border-radius:0 14px 14px 0;font-variant-numeric:tabular-nums}
+.personPlayer small{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.personPlayer>div:first-of-type{font:var(--weight) 23px/1.1 var(--display);margin:6px 0}
+.personPlayer p{margin:6px 0 14px;font-size:13px}
+.personTransport,.personChapters{display:flex;gap:6px;align-items:center}
+.personTransport input{width:0;flex:1 1 auto}
+.personTransport button,.personChapters button{font-size:12px;padding:8px 11px}
+.personTransport button:first-child{min-width:62px;background:var(--accent);color:var(--on-accent)}
+.personChapters{margin-top:12px;flex-wrap:wrap}
+.personChapters button{text-align:left;max-width:100%}

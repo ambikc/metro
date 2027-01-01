@@ -1,0 +1,28 @@
+// Each service has a display name, an original map color and an illustrative
+// headway in minutes. These are not published frequencies.
+export const indiaLines:Record<string,[string,string,number]>={
+  purple:['Purple','#9844d2',5],green:['Green','#009968',6],yellow:['Yellow','#ffa819',10],pink:['Pink','#dd4886',8],
+  cmrlBlue:['Blue','#246cdc',6],cmrlGreen:['Green','#04996b',6],cmrlYellow:['Yellow','#ffa819',10],
+  hydRed:['Red','#e94242',6],hydBlue:['Blue','#246cdc',6],hydGreen:['Green','#04996b',10],
+  dlRed:['Red', '#da3845', 5],
+  dlYellow:['Yellow', '#e5ac15', 4],
+  dlBlue:['Blue', '#2565c7', 5],
+  dlBlueBranch:['Blue · Vaishali', '#2565c7', 8],
+  dlGreen:['Green', '#159356', 6],
+  dlGreenBranch:['Green · Kirti Nagar', '#159356', 8],
+  dlViolet:['Violet', '#7748a8', 6],
+  dlPink:['Pink', '#dc6097', 6],
+  dlPinkNorth:['Pink · North', '#dc6097', 8],
+  dlMagenta:['Magenta', '#b02c90', 6],
+  dlMagentaNorth:['Magenta · North', '#b02c90', 8],
+  dlGrey:['Grey', '#737a85', 8],
+  dlAirport:['Airport Express', '#ea7622', 10],
+  dlRapid:['Rapid Metro', '#27868b', 6],
+  dlRapidLoop:['Rapid · Loop', '#27868b', 6],
+  mum1:['1 · Blue', '#008acb', 5],
+  mum2A:['2A · Yellow', '#f2b500', 6],
+  mum2B:['2B · Yellow', '#e4a200', 10],
+  mum3:['3 · Aqua', '#00a59d', 6],
+  mum7:['7 · Red', '#da3035', 6],
+  mum9:['9 · Red', '#c53642', 8],
+}

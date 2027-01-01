@@ -1,0 +1,21 @@
+.watchPlayer{font-variant-numeric:tabular-nums;margin-top:8px}
+.watchTop,.watchEnds,.watchActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.watchTop time{font:var(--weight) 34px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.watchTop strong{font-size:13px;color:var(--accent)}
+.watchSeek{position:relative;padding-top:6px}
+.watchSeek div{height:42px;display:flex;gap:2px;align-items:end;padding:0 7px}
+.watchSeek i{background:var(--border);border-radius:3px;flex:1}
+.watchSeek .past{background:var(--accent);opacity:.5}
+.watchSeek .current{background:var(--accent)}
+.watchSeek input{display:block;width:100%;margin:0;height:22px;cursor:ew-resize}
+.watchEnds{color:var(--muted);font-size:11px}
+.watchActions{margin-top:10px;flex-wrap:wrap}
+.watchActions button{flex:1 0 auto;padding:10px 8px;font-size:12px}
+.watchActions [data-play]{background:var(--accent);color:var(--on-accent);min-width:65px}
+.watchDetail{margin:12px 0 5px;font-size:13px;font-weight:600}
+.watchPlayer .note{margin:0;line-height:1.4}
+@media(max-height:750px){
+  .watchSeek div{height:25px}
+  .watchTop time{font-size:26px}
+  .watchPlayer,.watchActions,.watchDetail{margin-top:5px}
+}

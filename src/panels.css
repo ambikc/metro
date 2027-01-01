@@ -1,0 +1,176 @@
+/* Keep the map dock's controls aligned independently of the map viewport. */
+#tools.dock {
+  --target:40px;
+  --gutter:20px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+#tools.dock:not(.compact) {padding:var(--gutter)}
+@media(prefers-reduced-motion:no-preference) {
+  #tools.dock[open] {animation-duration:.24s}
+}
+/* Transforms on the dock would temporarily reposition the two fixed city maps. */
+#tools.dock[data-mode=twin][open] {animation:none}
+#tools.dock h2 {line-height:1.12;letter-spacing:-.025em;margin:6px 0 16px}
+#tools.dock h3 {line-height:1.2}
+#tools.dock form button,#tools.dock .back,
+#tools.dock:not(.compact) #foldPanel {
+  min-height:var(--target);
+  margin:0;
+}
+#tools.dock form button,#tools.dock .back {padding:6px 12px;font-size:12px}
+#tools.dock:not(.compact) #foldPanel {width:var(--target);padding:0}
+#tools.dock #context {
+  clear:both;padding-top:12px;letter-spacing:.06em;font-size:11px;
+  max-width:none;line-height:1.45
+}
+#tools.dock .back {position:absolute;top:var(--gutter);left:calc(var(--gutter) + var(--target) + 8px)}
+#tools.dock[data-mode=twin] .back {left:var(--gutter)}
+#tools.dock[data-mode=twin] h2 {padding-top:12px}
+
+#tools.dock #toolBody button:not(.bars button),
+#tools.dock :is(.fields select,.compareYear select,input[type=text],input[type=number]) {
+  min-height:var(--target);
+  max-width:100%;
+}
+#tools.dock :is(.fields,.pair,.junctionActions) {gap:8px}
+#tools.dock .fields {align-items:end}
+#tools.dock .fields label {grid-column:1/-1;font-size:13px}
+#tools.dock .fields select {
+  margin-top:4px;
+  padding:7px 8px;
+  text-overflow:ellipsis;
+  font-size:14px;
+}
+#tools.dock .fields:not(:empty)+.fields:not(:empty),
+#tools.dock .riverInset+.fields {margin-top:10px}
+#tools.dock .fields+button.mapOnly {width:100%;margin-top:10px}
+#tools.dock .scenarioAdvanced {
+  display:block;margin-top:8px;padding:6px 10px;font-size:12px;
+  color:var(--accent);background:transparent;border-color:transparent
+}
+#tools.dock .scenarioAdvanced:hover {background:var(--hover)}
+#tools.dock .note {line-height:1.5}
+#tools.dock :is(.pair,.fields,.junctionActions,.watchActions) button {
+  padding:8px;font-size:13px;line-height:1.25
+}
+#tools.dock .variants {
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  border-radius:min(18px,var(--radius));gap:2px
+}
+#tools.dock .variants button {border-radius:min(14px,var(--radius));padding:6px 3px}
+#tools.dock .variants button:focus-visible {outline-offset:-2px;outline-color:currentColor}
+#tools.dock .ideas button {border-radius:min(14px,var(--radius))}
+#tools.dock :is(.watchActions,.junctionActions) button {flex:1 1 0}
+#tools.dock :is(.personChapters,[data-chapters]) button {width:100%;border-radius:min(10px,var(--radius))}
+#tools.dock [data-chapters] button[aria-current=true] {background:var(--hover);color:var(--type)}
+#tools.dock .journeyStep {border-radius:min(14px,var(--radius));background:var(--map);border:1px solid var(--border)}
+#tools.dock .journeyStep small {letter-spacing:.08em;color:var(--muted)}
+#tools.dock .journeyStep [data-action] {font:var(--weight) 21px/1.18 var(--display);color:var(--type);margin-top:4px}
+#tools.dock :is(.primaryAction,#riverPlay,[data-twin-play],.watchActions [data-play],.personTransport button:first-child) {background:var(--accent);color:var(--on-accent)}
+#tools.dock .riverDirection {padding:9px 0}
+#tools.dock #riverPlay {padding:6px 12px}
+#tools.dock .watchSeek input {height:32px}
+#tools.dock[data-mode=twin] .twinClock button {min-width:78px}
+#tools.dock .watchEnds {padding-inline:3px}
+#tools.dock .watchTop {margin:8px 0}
+#tools.dock[data-mode=lens] .watchTop {margin:4px 0}
+#tools.dock[data-mode=lens] .watchSeek div {height:30px}
+#tools.dock[data-mode=lens] .watchActions {margin-top:6px}
+#tools.dock[data-mode=lens] .pair small {letter-spacing:.07em}
+#tools.dock[data-mode=lens] .pair>div:first-child strong {color:var(--board-ink,#006caa)!important}
+#tools.dock[data-mode=lens] .pair>div:last-child strong {color:var(--exit-ink,#08752f)!important}
+[data-theme=futuristic] #tools {--board-ink:#59d6ff;--exit-ink:#79f58b}
+#tools.dock[data-mode=history] .compareYear {justify-content:space-between}
+#tools.dock [data-years] {display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;margin:12px 0}
+#tools.dock [data-years] button {padding:6px;font-size:12px;border-radius:min(10px,var(--radius))}
+#tools.dock [data-years] button[aria-current=true] {background:var(--accent);color:var(--on-accent)}
+#tools.dock[data-mode=film] .filmPreview {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#tools.dock[data-mode=film] label:has(select,input[type=time]) {display:grid;grid-template-columns:1fr 2fr;align-items:center}
+#tools.dock[data-mode=film] :is(select,input[type=time]) {
+  min-width:0;text-overflow:ellipsis;
+  width:100%;min-height:var(--target);padding:6px;font:inherit;
+  background:var(--sheet);color:var(--type);border:1px solid var(--border);border-radius:8px
+}
+#tools.dock[data-mode=film] input[type=text] {margin-top:4px}
+#tools.dock[data-mode=film] .primaryAction {width:100%}
+#tools.dock[data-mode=postcard] .artprint {margin:16px auto}
+#tools.dock .twinSide select {min-height:var(--target)}
+#tools.dock .twinClock time {text-align:right}
+#tools.dock .twinClock span {text-align:center;grid-row:auto}
+@media(min-width:951px),(max-width:760px) and (orientation:portrait) {
+  /* Align shared metrics and peak actions even when just one side wraps. */
+  #tools.dock[data-mode=twin] .twinPair {align-content:safe center;row-gap:0}
+  #tools.dock[data-mode=twin] .twinSide {
+    display:grid;grid-row:span 9;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+    align-items:start;
+  }
+  #tools.dock .twinSide button {align-self:center}
+}
+@media(pointer:coarse),(max-width:760px) {
+  #tools.dock {--target:44px}
+  #tools.dock .fields select {font-size:16px}
+}
+@media(max-width:760px) {
+  #tools.dock {--gutter:12px}
+  #tools.dock h2 {padding-top:10px}
+  #tools.dock .back {left:calc(var(--gutter) + var(--target) + 6px)}
+  #tools.dock .variants:has(button:nth-child(4)) {grid-auto-flow:row;grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px) and (orientation:portrait) {
+  #tools.dock:not(.compact) {padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+  #tools.dock:not(.compact) #foldPanel {width:32%;margin-inline:auto;top:6px}
+  #tools.dock #foldPanel {background:var(--panel)}
+  #tools.dock #foldPanel:before {box-shadow:0 0 0 5px var(--panel)}
+  #tools.dock form,#tools.dock #toolBody .back {top:6px}
+  #tools.dock .back {left:var(--gutter)}
+  #tools.dock h2 {padding:0;margin:12px 0 8px}
+  #tools.dock[data-mode=twin] h2 {padding:0;margin-top:58px}
+  #tools.dock .twinSide select {font-size:16px}
+  #tools.dock[data-mode=lens] .watchTop time {font-size:26px}
+  #tools.dock[data-mode=lens] .watchSeek {padding-top:2px}
+  #tools.dock[data-mode=lens] .watchSeek input {height:26px}
+}
+
+/* Interchange replay */
+#tools.dock[data-mode=xray] .fields {grid-template-columns:minmax(0,1fr)}
+.xrayCard {
+  margin:16px 0 12px;border:1px solid var(--border);border-radius:min(16px,var(--radius));
+  background:var(--sheet);overflow:hidden
+}
+.xrayRoute,.xrayStatus {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.xrayRoute {padding:12px 14px;border-bottom:1px solid var(--border);font-size:15px;font-weight:700}
+.xrayRoute span {display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;min-width:0}
+.xrayRoute span:before {
+  content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--service);
+  box-shadow:0 0 0 1px var(--border)
+}
+.xrayRoute small {margin-left:auto;letter-spacing:normal;font-weight:500;color:var(--muted)}
+.xrayStats {display:grid;grid-template-columns:1fr 1fr;padding:13px 0}
+.xrayStats div {padding:0 13px;min-width:0}
+.xrayStats div+div {border-left:1px solid var(--border)}
+.xrayStats strong {display:block;font-size:26px;line-height:1.15;color:var(--accent);overflow-wrap:anywhere}
+.xrayStats span {font-size:12px;line-height:1.25;display:block;color:var(--muted);margin-top:4px}
+.xrayStatus {font-size:13px}
+.xrayStatus time {font-size:15px;font-weight:700;color:var(--accent)}
+.xrayStatus strong {font-weight:550;border-left:1px solid var(--border);padding-left:9px}
+.xrayReplay input {width:100%;margin:0;display:block;height:34px}
+#tools.dock .xrayActions button:first-child {background:var(--accent);color:var(--on-accent);border-color:transparent}
+#tools.dock .xrayActions button:first-child:enabled:hover {filter:brightness(1.12)}
+.xrayNote {margin:12px 0 16px}
+@media(max-width:760px) and (orientation:portrait) {
+  #tools.dock[data-mode=xray] .fields label {display:flex;align-items:center;gap:10px}
+  #tools.dock[data-mode=xray] .fields select {margin:0;flex:1}
+  .xrayCard {margin:8px 0}
+  .xrayRoute {padding:6px 10px;font-size:14px}
+  .xrayStats {padding:7px 0}
+  .xrayStats div {padding:0 10px}
+  .xrayStats strong {font-size:21px}
+  .xrayStats span {margin-top:1px}
+  .xrayReplay input {height:30px}
+  .xrayNote {margin:8px 0}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:740px) {
+  #tools.dock[data-mode=xray]:not(.compact,.tall) {--sheet-size:min(62dvh,382px)}
+}
+#tools.dock[data-mode=xray] #toolBody>.note {margin:0 0 6px;line-height:1.25}

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+
+# The public repository can be fetched without credentials, even for fork PRs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact event commit
+        run: |
+          # For pull requests this is the merge commit in the base repository.
+          git init --quiet
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+
+      - name: Select the runner's preinstalled Node.js 24
+        run: |
+          node_bin=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' -type f | sort -V | tail -1)
+          test -x "$node_bin"
+          "$node_bin" --version
+          dirname "$node_bin" >> "$GITHUB_PATH"
+
+      - name: Check Python syntax
+        run: python3 -m compileall -q scripts tests
+
+      - name: Audit the lockfile before installing dependencies
+        run: npm audit --ignore-scripts
+
+      - name: Install locked packages without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verify registry signatures and available build attestations
+        run: npm audit signatures
+
+      - name: Test
+        run: npm test
+
+      - name: Type-check and build
+        run: npm run build

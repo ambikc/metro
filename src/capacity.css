@@ -1,0 +1,8 @@
+.capacity{margin-top:16px;font-variant-numeric:tabular-nums}
+.capacity label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.capacity input[type=number]{min-width:60px;max-width:94px;padding:6px;color:inherit;background:var(--sheet);border:1px solid var(--border);border-radius:8px;font:inherit;cursor:text}
+.capacity input[type=range]{display:block;width:100%;margin:10px 0 14px}
+.capacity strong{font-size:16px}
+.capacity canvas{position:static;display:block;width:100%;height:60px;margin-top:10px;background:var(--hover);border-radius:6px}
+.capacity .fields button{padding:8px 4px}
+.capacity p{margin:10px 0}

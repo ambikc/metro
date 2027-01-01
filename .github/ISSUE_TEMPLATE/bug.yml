@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a problem with the map, controls, film studio, or local build.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove personal information from links and images. For a security concern, follow the [private reporting instructions](https://github.com/ambikc/metro/blob/main/SECURITY.md).
+  - type: input
+    id: context
+    attributes:
+      label: Where did it happen?
+      description: Include the network, view, or command. Mention the date or replay time if relevant.
+      placeholder: Bengaluru, Map view, 09:00
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Give the smallest sequence of steps you can, including how often this happens.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: A screenshot, recording, or short error message can help.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the browser, device, screen size, or local runtime versions if known.

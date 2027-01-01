@@ -1,0 +1,21 @@
+{
+  "name": "metro-in-motion",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "film": "node --experimental-strip-types film/build.mjs",
+    "data": "python3 scripts/prepare.py",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*-tests.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

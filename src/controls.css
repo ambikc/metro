@@ -1,0 +1,293 @@
+/* Map chrome shares the same edges and sizing in both renderers. */
+:root {
+  --control-size:36px;
+  --edge:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --top:max(4vh,env(safe-area-inset-top));
+  --bar-width:452px;
+  --bar-gap:8px;
+}
+@media (pointer:coarse) {
+  :root {--control-size:44px}
+}
+@media (max-height:620px) {
+  :root {--control-size:32px;--top:max(7px,env(safe-area-inset-top));--bar-gap:5px}
+}
+body header, body.schematic header {
+  top:var(--top);
+  left:var(--edge);
+  max-width:calc(100vw - 2 * var(--edge) - var(--bar-width) - 12px);
+}
+#experiences, body aside, body.schematic aside {
+  position:absolute;
+  right:var(--edge);
+  width:var(--bar-width);
+  gap:6px;
+}
+#experiences {
+  top:var(--top);
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  padding:4px;
+  z-index:3;
+  background:var(--sheet);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 3px 16px var(--shadow);
+}
+body aside, body.schematic aside {
+  top:calc(var(--top) + var(--control-size) + 10px + var(--bar-gap));
+  flex-direction:row;
+}
+#experiences button, body aside button, #views button, #mapNavigation button,
+nav button, #estimate, #period, #quick button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:var(--control-size);
+  font:600 12px/1.2 system-ui,sans-serif;
+  white-space:nowrap;
+  padding:0 10px;
+}
+#experiences button {
+  border:0;
+  background:transparent;
+  font-size:13px;
+}
+#experiences #watch {
+  background:var(--accent);
+  color:var(--on-accent);
+  gap:7px;
+}
+#watch:before {
+  content:'';
+  border-left:7px solid currentColor;
+  border-block:5px solid transparent;
+}
+body aside button {flex:1 0 auto;padding:0 8px}
+#info {flex-grow:1.3}
+#experiences button:hover, #views button:hover:not([aria-pressed=true]), nav button:hover,
+#mapNavigation button:hover {background:var(--hover)}
+#experiences #watch:hover {background:color-mix(in srgb,var(--accent) 88%,var(--type))}
+button:enabled:active {filter:brightness(.93)}
+#experiences button:focus-visible, nav button:focus-visible, #views button:focus-visible,
+#mapNavigation button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+.city-line {max-width:100%;gap:10px}
+.city-line:after {margin:0 5px 4px 0;flex:none}
+.city-line h1 {margin-block:6px}
+.date-line {display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#clock, #period:not([hidden])+#date:not([hidden]) {margin:0}
+#period, #date, #quick button {height:var(--control-size);font-size:12px}
+#clock {white-space:nowrap}
+#date {flex:0 0 auto;width:132px}
+#quick {gap:4px;max-width:100%}
+#quick button {font-size:11px;padding:0 8px}
+#views {padding:3px;gap:3px}
+#views button {padding-inline:12px;min-width:64px}
+#summary, #exchange, #toolBody, #arrivals, article {font-variant-numeric:tabular-nums}
+#mapNavigation {padding:3px;gap:2px;border-radius:var(--radius)}
+#mapNavigation button {
+  min-width:var(--control-size);
+  min-height:var(--control-size);
+  font-size:18px;
+  padding:0;
+}
+#mapNavigation button:last-child {padding-inline:9px}
+#exchange {min-height:var(--control-size);padding-block:2px}
+#exchange span {display:inline-flex;align-items:center}
+#legend i, #legend em {vertical-align:middle}
+footer nav {padding:4px;gap:4px}
+nav button, nav input {height:44px;margin:0}
+nav button {font-size:13px;padding:0 8px;min-width:44px}
+#play {width:60px}
+#play[aria-label=Pause] {font-size:0}
+#play[aria-label=Pause]:before {
+  content:'';
+  width:5px;
+  height:14px;
+  border-inline:4px solid currentColor;
+}
+#camera {width:88px}
+#hide {width:44px}
+nav input {width:0;flex:1}
+article button {display:grid;place-items:center;width:var(--control-size);height:var(--control-size)}
+article, .schematic article {overscroll-behavior:contain;overflow:auto;max-height:40dvh}
+#stationActions a {display:inline-flex;align-items:center;min-height:var(--control-size)}
+@media (min-width:980px) and (min-height:621px) {
+  .schematic header {grid-template-columns:auto minmax(0,1fr);column-gap:12px}
+  .schematic #quick {grid-area:3/2/5/3}
+  .schematic #summary {max-width:220px}
+  .schematic h1 {font-size:clamp(28px,3vw,40px)}
+}
+@media (max-width:979px) and (min-height:621px), (max-width:539px) {
+  :root {--top:max(8px,env(safe-area-inset-top));--bar-width:116px;--bar-gap:6px}
+  #experiences {
+    left:50%;
+    transform:translateX(-50%);
+    width:min(92vw,440px);
+    gap:2px;
+  }
+  #experiences button {padding:0 4px;font-size:12px}
+  body header, body.schematic header {top:calc(var(--top) + var(--control-size) + 10px + var(--bar-gap))}
+  body aside, body.schematic aside {flex-direction:column;gap:4px}
+  body aside button {padding:0 4px}
+  header small {display:block}
+  #quick button {padding:0 6px}
+  #summary {font-size:11px}
+  #clock {font-size:12px}
+  #views button {padding:0 9px;min-width:52px}
+  #date {width:124px;max-width:100%;padding:0 4px}
+  #period {padding:0 7px}
+}
+@media (max-width:365px) {
+  :root {--bar-width:100px}
+  body aside button, #experiences button {font-size:11px}
+  .city-line h1 {font-size:23px}
+  #views button {font-size:11px;padding-inline:7px}
+  #quick button {font-size:10px;padding:0 5px}
+  #camera {width:76px}
+  #play {width:48px}
+  nav button {font-size:12px}
+}
+@media (max-height:620px) and (min-width:540px) {
+  :root {--edge:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));--bar-width:min(55vw,408px)}
+  body aside, body.schematic aside {gap:4px}
+  body aside button {padding:0 5px;font-size:11px}
+  #experiences button {padding:0 4px;font-size:12px}
+  #views button, #quick button {padding-inline:6px;font-size:11px}
+  .city-line h1 {font-size:23px;margin:0 0 3px}
+  #clock {font-size:11px}
+  #period, #date {font-size:11px;padding:0 5px}
+  footer nav {padding:2px 4px}
+  nav button,nav input {height:36px}
+}
+@media (max-height:620px) and (min-width:540px) and (max-width:649px) {
+  :root {--bar-width:58vw}
+  body aside,body.schematic aside {gap:3px}
+  body aside button {font-size:10px;padding:0 4px}
+  #theme i,#share svg {display:none}
+  #experiences button {font-size:11px}
+  #clock {font-size:10px}
+}
+
+/* Constrain Pixi's previous frame during rotation so it cannot expand the
+   visual viewport. Stack station detail above the real footer height. */
+main {overflow:clip}
+#geography {max-width:100vw;max-height:100dvh}
+.replay-stack {
+  --bottom:max(3vh,env(safe-area-inset-bottom));
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:var(--bottom);
+  width:min(92vw,460px);
+  max-height:calc(100dvh - var(--bottom) - var(--controls-bottom,0px) - 10px);
+  pointer-events:none;
+}
+.replay-stack > * {pointer-events:auto}
+.replay-stack footer {flex:none}
+.replay-stack article {position:relative;min-height:0}
+article button {position:sticky;top:0}
+@media (max-height:620px) {
+  .replay-stack {--bottom:max(4px,env(safe-area-inset-bottom));gap:4px}
+}
+@media (max-height:460px) and (min-width:540px) {
+  /* A short landscape viewport fits the two groups side by side. */
+  .replay-stack:has(article:not([hidden])) {
+    width:calc(100vw - 2 * var(--edge));
+    flex-direction:row;
+    align-items:end;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .replay-stack:has(article:not([hidden])) footer {width:clamp(275px,50vw,460px)}
+  .replay-stack article {max-height:min(40dvh,100dvh - var(--controls-bottom,0px) - 14px);padding:8px}
+  .replay-stack:has(article:not([hidden])) #navigate {right:0;top:-35px}
+  .replay-stack:has(article:not([hidden])) #exchange {font-size:11px;gap:6px}
+}
+
+#estimate[hidden], #experiences button[hidden] {display:none}
+#estimate {font-weight:500;font-size:11px}
+@media (max-width:420px), (max-height:620px) {
+  #experiences button {padding-inline:1px;font-size:11px}
+  #share svg {display:none}
+}
+.station-level:not([hidden]) {display:flex;align-items:center;gap:0 10px;flex-wrap:wrap;margin:3px 0;font-size:12px;line-height:1.3}
+.station-level svg {width:25px;height:19px;flex:none}
+.station-level .station-guide::after {content:"";width:9px;height:9px;flex:none;background:currentColor;clip-path:polygon(12% 0,100% 0,100% 88%,82% 88%,82% 31%,13% 100%,0 87%,69% 18%,12% 18%)}
+.station-level a {display:inline-flex;align-items:center;gap:4px;min-height:26px;max-width:100%;color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* Keep the clock, station information, legend, pause and credits readable. */
+@media (prefers-reduced-motion:no-preference) {
+  body.quiet :is(#experiences,aside,#views,#navigate) {
+    opacity:.4;
+    transition:opacity .65s ease;
+  }
+}
+
+/* Leave an open corridor for the selected station and its approach tracks. */
+.replay-stack.station-focus {
+  transform:none;left:clamp(0px,var(--station-left,10px),100% - var(--stack-width));
+  --stack-width:min(410px,max(100vw - 82px,248px),94vw);
+  width:var(--stack-width);
+}
+.station-focus article {width:100%}
+@media(max-width:540px) {
+  .station-focus article {max-height:min(26dvh,184px);padding:9px 12px}
+  .station-focus article:has(.station-level:not([hidden])) {max-height:min(31dvh,258px)}
+  .station-focus #camera {width:80px}
+  .station-focus #play {width:48px}
+}
+@media(max-width:370px) {
+  .station-focus #exchange {max-width:100%;gap:4px}
+  .station-focus #legend {font-size:10px;padding-inline:5px}
+  .station-focus nav {gap:0}
+  .station-focus #camera {padding-inline:2px;width:70px;font-size:12px}
+  .station-focus #play {padding:0;width:44px}
+  .station-focus article {padding:7px 9px;line-height:1.3}
+}
+@media(max-width:600px) {
+  #annotations span.station-tip {max-width:34vw;line-height:1.25;overflow-wrap:anywhere}
+}
+@media(max-height:460px) and (min-width:540px) {
+  .replay-stack.station-focus:has(article:not([hidden])) {
+    left:var(--edge);width:calc(100vw - 2 * var(--edge));
+  }
+  .replay-stack.station-focus:has(article:not([hidden])) footer,
+  .station-focus article {width:min(410px,42vw);flex:none}
+  .replay-stack.station-focus[data-reverse]:has(article:not([hidden])) {flex-direction:row-reverse}
+  .station-focus #exchange {font-size:10px;gap:4px}
+  .station-focus #camera {padding-inline:1px;width:64px;font-size:11px}
+  .station-focus #play {width:44px;padding:0}
+  .station-focus nav {gap:0}
+}
+
+/* Keep the layout measurable during a pullback. Input restores it immediately. */
+body.clear-map :is(header,aside,#experiences,.replay-stack,#annotations,#flowTip) {
+  opacity:0;transition:none;pointer-events:none;
+}
+body.clear-map :is(.replay-stack,#annotations) * {pointer-events:none}
+
+/* Give the map the space normally occupied by secondary actions. */
+body aside #mapMore {display:none}
+@media(max-width:539px), (max-width:760px) and (min-height:621px) {
+  body aside #mapMore {display:inline-flex;min-width:66px}
+  body:not(.map-expanded) aside {width:auto}
+  body:not(.map-expanded) aside button:not(#mapMore),
+  body:not(.map-expanded) header small,
+  body:not(.map-expanded) #legend,
+  body:not(.map-expanded) #exchange,
+  body:not(.map-expanded):not(.schematic) #views,
+  body:not(.map-expanded) #summary {display:none}
+  body:not(.map-expanded) header {max-width:calc(100vw - 2 * var(--edge) - 78px)}
+  body:not(.map-expanded) #clock {margin-left:0}
+  body:not(.map-expanded) footer p {margin:3px 0 0;font-size:10px}
+  body:not(.map-expanded) #credit {font-size:10px;line-height:1.25}
+  body.map-expanded aside {max-height:48dvh;overflow:auto}
+  body.map-expanded aside button {flex-shrink:0}
+  body.map-expanded.quiet aside {opacity:1}
+}

@@ -1,0 +1,37 @@
+{
+  "bay": {
+    "12th Street / Oakland City Center": "12th St/Oakland City Center",
+    "16th Street / Mission": "16th St Mission",
+    "24th Street / Mission": "24th St Mission",
+    "Berryessa / North San Jose": "Berryessa/North San José",
+    "Civic Center / UN Plaza": "Civic Center/UN Plaza",
+    "Dublin / Pleasanton": "Dublin/Pleasanton",
+    "North Concord / Martinez": "North Concord/Martinez",
+    "Pleasant Hill / Contra Costa Centre": "Pleasant Hill/Contra Costa Centre",
+    "Pittsburg / Bay Point": "Pittsburg/Bay Point",
+    "Warm Springs / South Fremont": "Warm Springs/South Fremont",
+    "West Dublin / Pleasanton": "West Dublin/Pleasanton",
+    "19th Street Oakland": "19th St/Oakland",
+    "El Cerrito Del Norte": "El Cerrito del Norte",
+    "Montgomery Street": "Montgomery St",
+    "Powell Street": "Powell St",
+    "Oakland International Airport": "Oakland International Airport (OAK)",
+    "San Francisco International Airport": "San Francisco International Airport (SFO)"
+  },
+  "madrid": {
+    "Móstoles": "Móstoles Central",
+    "Avenida de la Ilustración": "Avda. de la Ilustración",
+    "Avenida de la Paz": "Avda. de la Paz",
+    "Avenida de Guadalajara": "Avda. de Guadalajara",
+    "O'Donnell": "O’Donnell"
+  },
+  "komuter": {
+    "Midvalley": "Mid Valley",
+    "Bandar Tasek Selatan": "Bandar Tasik Selatan",
+    "Pulau Sebang (Tampin)": "Pulau Sebang",
+    "Tanjong Malim": "Tanjung Malim",
+    "Telok Pulai": "Teluk Pulai",
+    "Telok Gadong": "Teluk Gadong",
+    "Pelabuhan Klang Selatan": "Pelabuhan Klang"
+  }
+}

@@ -1,0 +1,30 @@
+/* Keep the schematic pan and zoom controls on one shared baseline. */
+#navigate {
+  --zoom-size:var(--control-size,36px);
+  width:fit-content;
+  gap:8px;
+  margin:0 auto 6px;
+}
+#navigate button {
+  display:grid;
+  place-items:center;
+  width:var(--zoom-size);
+  height:var(--zoom-size);
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+#scroll {width:min(56vw,240px)}
+#travel {height:var(--zoom-size);margin:0;width:100%}
+@media (max-height:620px) {
+  /* Keep short screens clear of floating controls over the last track. */
+  #navigate {position:static;gap:4px;margin-bottom:3px}
+}
+@media (max-height:620px) and (min-width:540px) {
+  #navigate {
+    position:absolute;
+    right:calc(50% - 47vw + env(safe-area-inset-right));
+    top:0;
+    bottom:auto;
+    margin:0;
+  }
+}

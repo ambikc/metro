@@ -1,0 +1,77 @@
+{
+  "bay": {
+    "stations": "2026-09-23",
+    "passengers": "2026-11-30",
+    "digest": "06bf888cd5d54b2bd65f636107c5a584f6dcdbe7aec69e4b476115972815737c"
+  },
+  "komuter": {
+    "stations": "2026-12-30",
+    "passengers": "2026-12-30",
+    "digest": "4866b1bd4961f840fc92df9308a0f3fb44cf350a8645999aeb4084c5937ee3f4"
+  },
+  "utara": {
+    "stations": "2026-12-30",
+    "passengers": "2026-12-30",
+    "digest": "c72d00329052a553cbdf257028ee33dca286cfcd2d09bf0afffe4e622dcfd446"
+  },
+  "taipei": {
+    "stations": "2026-08-04",
+    "passengers": "2026-11-30",
+    "digest": "874c52fcb8bd27e9ef336e84a14c5b0847a3a991a7b51fae08de4a055a02fb1d"
+  },
+  "london": {
+    "stations": "2026-12-31",
+    "passengers": "2026-10-18",
+    "digest": "a950c185ae79d559f50aa8e0257c1651b368b31418600b68f5884784c74cee99"
+  },
+  "paris": {
+    "stations": "2026-10-21",
+    "passengers": null,
+    "digest": "95814e8cc792d3aabf8e3c7ccaf9732d8d52c46e01beefb1ee2ee59e2df81e1c"
+  },
+  "tokyo": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "e542a3f6703c0809d86e95507af4f7675650aedde281bb731985d8a09cfca222"
+  },
+  "madrid": {
+    "stations": "2026-12-31",
+    "passengers": "2026-10-01",
+    "digest": "3c69cdb98e3539b75142afb01e7129097214f8e22a5c8416e35e17a65c61b7c9"
+  },
+  "helsinki": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "de72894086f402bd8c4de15437a2cbf33572c0de11a8bc95ac24fb70ed684a4f"
+  },
+  "shanghai": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "a276c500725bf8ac704d4d43be55cd6d4b5208c8ab706becd4153ae4c9fdb81a"
+  },
+  "bengaluru": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "9dc5f24e1df8ffa53982cd3474a7fcd8d2438b83773725d2e8500cc707c40ff1"
+  },
+  "hyderabad": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "9dc5f24e1df8ffa53982cd3474a7fcd8d2438b83773725d2e8500cc707c40ff1"
+  },
+  "chennai": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "9dc5f24e1df8ffa53982cd3474a7fcd8d2438b83773725d2e8500cc707c40ff1"
+  },
+  "delhi": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "9dc5f24e1df8ffa53982cd3474a7fcd8d2438b83773725d2e8500cc707c40ff1"
+  },
+  "mumbai": {
+    "stations": "2026-12-31",
+    "passengers": null,
+    "digest": "9dc5f24e1df8ffa53982cd3474a7fcd8d2438b83773725d2e8500cc707c40ff1"
+  }
+}

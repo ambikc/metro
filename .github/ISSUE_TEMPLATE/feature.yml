@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose an improvement to the experience or developer tools.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe who would benefit and where the current experience falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful change look like?
+      description: A concrete example helps us understand the outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or constraints
+      description: Include any workarounds, accessibility needs, or device limitations.

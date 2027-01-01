@@ -1,0 +1,21 @@
+name: Network correction or addition
+description: Suggest a station, route, network, or passenger data update.
+body:
+  - type: input
+    id: network
+    attributes:
+      label: City, network, and affected line or station
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Include the relevant opening date or observation period if known.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public sources
+      description: Link to agency notices, open data, or other evidence. Include reuse terms if available. Keep personal travel records and restricted datasets private.

@@ -1,0 +1,37 @@
+name: Check public passenger and station sources
+
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  swiss:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the public source snapshot
+        run: |
+          git init --quiet
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - run: python3 -B scripts/swiss.py --check-upstream
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the public source snapshot
+        run: |
+          git init --quiet
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Compare current public feeds with the reviewed release
+        run: python3 -B scripts/daily_sources.py
+      - name: Check line membership and station adjacency
+        run: python3 -B scripts/daily_stations.py
+      - name: Check the Bengaluru public ridership table
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -B scripts/bmrcl_daily.py
