@@ -2,6 +2,7 @@ import {mapResume,compactControls} from './map-resume.ts'
 import {stationPlacement} from './station-placement.ts'
 import {showStationLevel} from './station-level.ts'
 import {archived,archiveDay} from './taipei-archive.ts'
+import {orderedCities} from './city-order.ts'
 import {cityPicker} from './city-picker.ts'
 import {navigation,menus,features,sections,type Section} from './navigation.ts'
 import {xray} from './xray.ts'
@@ -91,7 +92,7 @@ function stationSource(id:number,s:Sample){
 const available=periods?Object.values(periods).join(', '):days.map(dateLabel).join(', ')
 const metroNames:Record<string,string>={delhi:'Delhi',mumbai:'Mumbai',chennai:'Chennai',switzerland:'Switzerland',madrid:'Madrid',helsinki:'Helsinki',london:'London',paris:'Paris',tokyo:'Tokyo',bengaluru:'Bengaluru',taipei:'Taipei',bay:'Bay Area',hyderabad:'Hyderabad',komuter:'Klang Valley',utara:'KTM Utara',shanghai:'Shanghai'}
 const choices:Record<string,string>={switzerland:'Switzerland · Partial coverage',madrid:'Madrid · Spain',helsinki:'Helsinki · Espoo · Finland',london:'London · Underground',paris:'Paris · Métro',tokyo:'Tokyo · Metro + Toei',bay:'San Francisco Bay Area · BART',komuter:'Klang Valley · KTM Komuter',utara:'Northern Malaysia · KTM Utara',shanghai:'Shanghai · Metro',taipei:'Taipei · Six lines'}
-const cityIds=[...Object.keys(cities),...networks]
+const cityIds=orderedCities([...Object.keys(cities),...networks])
 const illustrative=(id:string)=>networks.includes(id)||!!sources[id]?.synthetic
 const modeled=illustrative(city)
 const cityLabels=Object.fromEntries(cityIds.map(id=>[id,(choices[id]??metroNames[id])+(illustrative(id)?' · Fully modeled':online||networks.includes(id)||sources[id]?.estimate?' · Estimated flows':'')]))

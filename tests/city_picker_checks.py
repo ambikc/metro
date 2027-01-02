@@ -5,6 +5,7 @@ import sys
 
 live='--live' in sys.argv
 base='https://metro.ambarish.io/' if live else 'http://localhost:4188/'
+order='bengaluru chennai delhi hyderabad mumbai switzerland bay komuter madrid utara taipei'.split()
 assets={}
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path='/usr/bin/chromium')
@@ -32,7 +33,7 @@ with sync_playwright() as pw:
             if width<600:trigger.tap()
             else:trigger.click()
             menu.wait_for()
-            assert menu.locator('[role=option]').count()==11
+            assert menu.locator('[role=option]').evaluate_all('items=>items.map(i=>i.dataset.city)')==order
             assert menu.locator('[aria-selected=true]').get_attribute('data-city')=='bay'
             assert menu.evaluate("e=>getComputedStyle(e).backgroundColor")==dict(simple="rgb(255, 255, 255)",retro="rgb(255, 237, 201)",futuristic="rgb(11, 19, 36)",calm="rgb(255, 250, 240)")[name]
             for height in (844,315,844):
@@ -41,8 +42,9 @@ with sync_playwright() as pw:
                 a,b=trigger.bounding_box(),menu.bounding_box()
                 assert b['y']>=a['y']+a['height']-1 and b['y']+b['height']<=height and b['x']+b['width']<=width,(a,b)
                 page.keyboard.press('End')
-                assert menu.get_attribute('aria-activedescendant')=='metro-mumbai'
+                assert menu.get_attribute('aria-activedescendant')=='metro-taipei'
                 page.keyboard.press('Home')
+                assert menu.get_attribute('aria-activedescendant')=='metro-bengaluru'
             page.keyboard.press('End')
             page.keyboard.press('Escape')
             trigger.click()
@@ -63,6 +65,10 @@ with sync_playwright() as pw:
         with page.expect_navigation():menu.locator('[data-city=madrid]').tap()
         page.wait_for_selector('#play:visible')
         assert trigger.get_attribute('value')=='madrid'
+        page.goto(base+('film' if live else 'film.html')+'?city=bay')
+        page.wait_for_selector('#city option',state='attached')
+        assert page.locator('#city option').evaluate_all('items=>items.map(i=>i.value)')==order
+        assert page.input_value('#city')=='bay'
         assert not errors,errors
         print(width,'city picker passed')
         page.close()
