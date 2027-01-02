@@ -1,10 +1,12 @@
+import {orderedCities} from '../src/city-order.ts'
 import {films,notes} from './networks.js'
 import {prepare} from './camera.js'
 
 const get=s=>document.querySelector(s)
 const city=get('#city'),format=get('#format'),save=get('#save'),button=get('button')
 const status=get('[role=status]'),progress=get('progress')
-for(const [id,film] of Object.entries(films))city.add(new Option(film.title,id))
+for(const id of orderedCities(Object.keys(films)))city.add(new Option(films[id].title,id))
+city.value='switzerland'
 const params=new URLSearchParams(location.search)
 const time=get('#time'),station=get('#station')
 const linkedTime=params.get('time')

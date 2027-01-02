@@ -25,6 +25,7 @@ export async function filmFiles(city){
   for(const [id,path] of Object.entries(datasets)){
     if(city===id||city==='all')files.set(path,readFileSync('data/film/'+path))
   }
+  files.set('src/city-order.ts',stripTypeScriptTypes(readFileSync('src/city-order.ts','utf8')))
   files.set('film/junction.js',readFileSync('film/junction.js','utf8'))
   files.set('film/networks.js',readFileSync('film/networks.js','utf8'))
   files.set('film/camera.js',readFileSync('film/camera.js','utf8').replaceAll("from '../src/","from '../"))
